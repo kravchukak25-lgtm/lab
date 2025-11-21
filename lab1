@@ -1,0 +1,31 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int month;
+
+    cout << "Введіть номер місяця (число від 1 до 12): ";
+    cin >> month;
+
+    while (cin.fail() || month < 1 || month > 12) {
+        cin.clear();                    
+        cin.ignore(32767, '\n');        
+        cout << "Помилка! Введіть число від 1 до 12: ";
+        cin >> month;
+    }
+
+    if (month == 12 || month == 1 || month == 2) {
+        cout << "Зима";
+    }
+    else if (month >= 3 && month <= 5) {
+        cout << "Весна";
+    }
+    else if (month >= 6 && month <= 8) {
+        cout << "Літо";
+    }
+    else if (month >= 9 && month <= 11) {
+        cout << "Осінь";
+    }
+
+    return 0;
+}
